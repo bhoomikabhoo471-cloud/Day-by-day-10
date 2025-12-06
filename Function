@@ -1,0 +1,68 @@
+# Day 9 - Lambda, Map, Filter, Recursion
+# 10 Codes Merged
+
+print("=== 1. Lambda: Add Two Numbers ===")
+add = lambda a, b: a + b
+print("Add 10 + 20 =", add(10, 20))
+
+
+print("\n=== 2. Lambda: Maximum of Two Numbers ===")
+maximum = lambda a, b: a if a > b else b
+print("Max of 7 and 12 =", maximum(7, 12))
+
+
+print("\n=== 3. Map: Square Each Number ===")
+nums = [1, 2, 3, 4, 5]
+squares = list(map(lambda x: x * x, nums))
+print("Squares =", squares)
+
+
+print("\n=== 4. Map: Convert Strings to Integers ===")
+nums_str = ["10", "20", "30"]
+converted = list(map(int, nums_str))
+print("Converted to int =", converted)
+
+
+print("\n=== 5. Filter: Keep Even Numbers ===")
+nums2 = [1, 2, 3, 4, 5, 6, 7, 8]
+evens = list(filter(lambda x: x % 2 == 0, nums2))
+print("Even numbers =", evens)
+
+
+print("\n=== 6. Filter: Names With Length > 4 ===")
+names = ["ram", "sita", "lakshman", "krishna"]
+big_names = list(filter(lambda x: len(x) > 4, names))
+print("Names > 4 letters =", big_names)
+
+
+print("\n=== 7. Map + Filter: Square Only Even Numbers ===")
+nums3 = [1, 2, 3, 4, 5, 6]
+result = list(map(lambda x: x * x, filter(lambda x: x % 2 == 0, nums3)))
+print("Square of evens =", result)
+
+
+print("\n=== 8. Recursion: Factorial ===")
+def fact(n):
+    if n == 1:
+        return 1
+    return n * fact(n - 1)
+
+print("Factorial of 5 =", fact(5))
+
+
+print("\n=== 9. Recursion: Sum of 1 to n ===")
+def sum_n(n):
+    if n == 0:
+        return 0
+    return n + sum_n(n - 1)
+
+print("Sum 1 to 10 =", sum_n(10))
+
+
+print("\n=== 10. Recursion: Reverse String ===")
+def reverse(s):
+    if s == "":
+        return ""
+    return reverse(s[1:]) + s[0]
+
+print("Reverse of 'python' =", reverse("python"))
